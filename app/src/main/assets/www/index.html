@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jarvis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="nav">
+    <div class="brand"><span class="dot"></span>Jarvis</div>
+    <button data-view="chat" class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Conversa</span></button>
+    <button data-view="pc" class="pc-only"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><span>Meu PC</span></button>
+    <button data-view="mem"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9 22h6"/></svg><span>Memória</span></button>
+    <button data-view="cfg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Ajustes</span></button>
+    <div class="aiinfo" id="aiinfo">IA: automático</div>
+  </nav>
+
+  <main>
+    <!-- CONVERSA -->
+    <section id="v-chat" class="view on">
+      <div class="orbwrap">
+        <div id="orb" class="orb"><i></i><i></i><i></i><b></b></div>
+        <div id="status">Toque no microfone ou aperte <kbd id="hk">F9</kbd></div>
+      </div>
+      <div id="msgs"></div>
+      <form id="bar">
+        <button type="button" id="mic" title="Falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <input id="txt" autocomplete="off" placeholder="Fale com o Jarvis…">
+        <button id="send" title="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>
+      </form>
+    </section>
+
+    <!-- MEU PC -->
+    <section id="v-pc" class="view">
+      <h2>Verificar e otimizar o PC</h2>
+      <p class="sub">O Jarvis olha a memória, o disco, os programas que abrem com o Windows e os arquivos temporários.</p>
+      <button class="big" id="scan">Verificar meu PC</button>
+      <ol id="steps"></ol>
+      <div id="scanres"></div>
+      <div id="clean" hidden>
+        <h3>O que limpar</h3>
+        <label class="tg"><input type="checkbox" id="c-temp" checked><span></span>Arquivos temporários</label>
+        <label class="tg"><input type="checkbox" id="c-bin"><span></span>Esvaziar a lixeira</label>
+        <label class="tg"><input type="checkbox" id="c-dns" checked><span></span>Limpar cache de internet (DNS)</label>
+        <button class="big" id="doclean">Otimizar agora</button>
+        <p id="cleanres" class="sub"></p>
+      </div>
+    </section>
+
+    <!-- MEMÓRIA -->
+    <section id="v-mem" class="view">
+      <h2>O que o Jarvis sabe de você</h2>
+      <p class="sub">Peça "Jarvis, lembra que…" e ele guarda aqui. Você pode apagar quando quiser.</p>
+      <ul id="memlist"></ul>
+      <form id="memform" class="row"><input id="memtxt" placeholder="Adicionar uma lembrança"><button>Guardar</button></form>
+      <h3>Contatos do WhatsApp</h3>
+      <p class="sub">Um por linha: <code>Nome = número com DDD</code>. Ex.: <code>Mandona = 77 99999-9999</code></p>
+      <textarea id="contacts" rows="6"></textarea>
+      <button id="clearchat" class="ghost">Apagar a conversa</button>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="v-cfg" class="view">
+      <h2>Ajustes</h2>
+      <label class="f">Seu nome<input id="s-name" placeholder="Como o Jarvis te chama"></label>
+
+      <h3>Inteligência</h3>
+      <div class="seg" id="s-mode">
+        <button data-v="auto" class="on">Automático grátis</button>
+        <button data-v="fixed">Eu escolho a IA</button>
+      </div>
+      <p class="sub" id="modehelp">Usa Groq e Gemini de graça e troca sozinho quando um chega no limite.</p>
+      <div id="fixedbox" hidden>
+        <label class="f">IA escolhida<select id="s-prov"></select></label>
+        <label class="f">Modelo (deixe vazio para escolher sozinho)<input id="s-model" list="modlist" placeholder="automático"><datalist id="modlist"></datalist></label>
+        <button class="ghost" id="loadmods">Ver modelos desta chave</button>
+      </div>
+
+      <h3>Chaves de API</h3>
+      <p class="sub">As chaves ficam só neste aparelho. Para o modo grátis basta a do Groq (<a href="https://console.groq.com/keys">console.groq.com/keys</a>) e, de reserva, a do Gemini (<a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>).</p>
+      <div id="keys"></div>
+      <details><summary>Outra IA compatível (OpenAI)</summary>
+        <label class="f">Endereço da API<input id="s-custombase" placeholder="https://…/v1"></label>
+      </details>
+      <button class="big" id="test">Testar IA</button>
+      <p id="testres" class="sub"></p>
+
+      <h3>Voz</h3>
+      <label class="tg"><input type="checkbox" id="s-speak" checked><span></span>Falar as respostas</label>
+      <label class="f">Voz<select id="s-voice"></select></label>
+      <label class="f">Velocidade<input type="range" id="s-rate" min="0.7" max="1.6" step="0.1" value="1.1"></label>
+
+      <div class="pc-only">
+        <h3>Computador</h3>
+        <label class="f">Atalho para chamar<select id="s-hotkey"></select></label>
+        <label class="tg"><input type="checkbox" id="s-notch" checked><span></span>Telinha no topo da tela</label>
+        <label class="tg"><input type="checkbox" id="s-startup"><span></span>Abrir junto com o Windows</label>
+        <label class="tg"><input type="checkbox" id="s-autosend"><span></span>WhatsApp: enviar sozinho (aperta Enter)</label>
+      </div>
+      <p class="sub" id="ver"></p>
+    </section>
+  </main>
+</div>
+
+<div id="modal" hidden><div class="box"><p id="mtext"></p><div class="row"><button class="ghost" id="mno">Cancelar</button><button id="myes">Pode fazer</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
