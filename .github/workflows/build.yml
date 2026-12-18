@@ -2,6 +2,8 @@ name: Gerar APK do Jarvis
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -21,3 +23,9 @@ jobs:
         with:
           name: Jarvis-APK
           path: Jarvis.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Jarvis 1.0.${{ github.run_number }}
+          files: Jarvis.apk
+          make_latest: true
